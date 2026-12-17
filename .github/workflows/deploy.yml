@@ -1,0 +1,39 @@
+name: Deploy xephang to Cloudflare Worker
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Vite app
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://vaiteuxpjsvokxjlbldv.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_9GpQG5k-RB6pAVQPeLAVVg_t6LJbOSo
+
+      - name: Deploy Worker and static assets
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: "40002b208005b59f030bdba77d98b40b"
+          command: deploy
