@@ -63,3 +63,9 @@
 .counter-assignment input[type=checkbox]{width:17px;height:17px;accent-color:var(--primary,#1769aa);flex:0 0 auto}
 .counter-assignment label span{font-size:13px}
 @media(max-width:640px){.counter-assignment>div{grid-template-columns:1fr}.counter-assignment{padding:12px}}
+
+/* Citizen procedure groups */
+.procedure-groups{display:grid;gap:18px;margin:12px 0 18px}
+.procedure-group>h3{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;padding:10px 12px;border-left:3px solid var(--primary,#1769aa);border-radius:7px;background:var(--surface-soft,#f5f8fc);color:var(--text,#24364b);font-size:14px}
+.procedure-group>h3 span{font-size:11px;font-weight:600;color:var(--muted,#718096);white-space:nowrap}
+.procedure-group .procedure-list{margin:0}
