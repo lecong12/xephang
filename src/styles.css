@@ -178,3 +178,12 @@
   .header-logout{min-height:34px;padding:7px 8px;gap:4px;font-size:9px;border-radius:8px}
   .header-logout svg{width:14px;height:14px}
 }
+
+/* Compact staff utility actions */
+.staff-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto}
+.staff-tool-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:8px 11px;font-size:10px;white-space:nowrap}
+.staff-tool-button svg{width:15px;height:15px;flex:0 0 15px}
+@media(max-width:600px){
+  .staff-heading-actions{display:flex;justify-content:flex-end;gap:7px;width:100%;margin-top:2px}
+  .staff-tool-button{min-height:34px;padding:7px 10px;font-size:9px}
+}
