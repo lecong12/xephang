@@ -16,9 +16,7 @@
     "react": "latest",
     "react-dom": "latest",
     "lucide-react": "latest",
-    "qrcode.react": "latest"
-  },
-  "devDependencies": {
+    "qrcode.react": "latest",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0"
   }
