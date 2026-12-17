@@ -17,7 +17,7 @@ Thiết lập biến môi trường khi chạy local hoặc trên hosting:
 
 Không đưa `service_role` hoặc secret key vào biến môi trường có tiền tố `VITE_`.
 
-Cài đặt và chạy:
+Cài đặt và chạy:ll
 ```bash
 npm install
 npm run dev
