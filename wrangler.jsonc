@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "xephangmotcua",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "xephangmotcua",
+      "database_id": "de06d1f2-9c42-4539-8cdf-f16e9789795e"
+    }
+  ],
+  "vars": {
+    "VITE_SUPABASE_URL": "https://vaiteuxpjsvokxjlbldv.supabase.co",
+    "VITE_SUPABASE_ANON_KEY": "sb_publishable_9GpQG5k-RB6pAVQPeLAVVg_t6LJbOSo"
+  },
+  "observability": { "enabled": true }
+}
