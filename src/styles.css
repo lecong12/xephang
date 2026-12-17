@@ -187,3 +187,23 @@
   .staff-heading-actions{display:flex;justify-content:flex-end;gap:7px;width:100%;margin-top:2px}
   .staff-tool-button{min-height:34px;padding:7px 10px;font-size:9px}
 }
+
+/* Compact counter status cards: two columns on phones */
+@media(max-width:600px){
+  .staff-counter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .staff-counter-card{padding:10px;display:flex;flex-direction:column;gap:0}
+  .staff-counter-card>div{align-items:flex-start;flex-direction:column;gap:6px}
+  .staff-counter-card>div>b{font-size:20px;line-height:1.1}
+  .staff-counter-card .admin-state{font-size:8px;padding:4px 7px}
+  .staff-counter-card h3{font-size:10px;margin:9px 0 4px;line-height:1.35}
+  .staff-counter-card p{font-size:8px;line-height:1.4;margin:0 0 9px;min-height:22px}
+  .staff-counter-card footer{margin-top:auto;padding-top:8px;gap:6px;font-size:8px;flex-wrap:wrap}
+  .staff-counter-card footer span{white-space:nowrap}
+  .staff-counter-card footer b{font-size:12px}
+  .staff-counter-panel{padding:12px}
+  .staff-counter-panel .staff-panel-heading{flex-direction:row;align-items:center;gap:8px}
+  .staff-counter-panel .staff-panel-heading h2{font-size:13px}
+  .staff-counter-panel .staff-panel-heading p{font-size:9px}
+  .staff-counter-panel .staff-panel-heading .text-button{font-size:9px;white-space:nowrap}
+}
+
