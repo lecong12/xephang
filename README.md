@@ -6,7 +6,7 @@
 - Người dân: chọn thủ tục/quầy, xem lượng người chờ, lấy vé điện tử và tra cứu thông tin vé.
 - Cán bộ: đăng nhập, gọi số, gọi lại, hoàn thành hoặc bỏ qua lượt.
 - Màn hình TV: bảng điều phối quầy và trạng thái hàng đợi theo thời gian thực.
-- Quản trị: tổng quan quầy, thủ tục và trạng thái hàng đợi.
+- Quản trị: tổng quan quầy, thủ tục và trạng thái hàng đợi.,,
 
 ## Supabase
 Frontend sử dụng Supabase Auth, Database RPC, Row Level Security và Realtime.
