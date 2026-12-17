@@ -496,3 +496,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   }
 }
 
+/* TV queue table: blue rows with high-contrast white typography */
+.app-shell main.tv-screen .tv-table{
+  overflow:hidden;
+  background:#103579;
+  border:2px solid #315fae;
+  border-radius:12px;
+}
+.app-shell main.tv-screen .tv-row{
+  background:#123b82;
+  color:#fff;
+  border-bottom:1px solid #31599a;
+}
+.app-shell main.tv-screen .tv-row b,
+.app-shell main.tv-screen .tv-row span,
+.app-shell main.tv-screen .tv-row strong{
+  color:#fff;
+}
+.app-shell main.tv-screen .tv-row strong{
+  color:#ffe08a;
+  font-weight:800;
+}
+.app-shell main.tv-screen .tv-head{
+  background:#2858b0;
+  color:#fff;
+  border-bottom:2px solid #7599d8;
+}
+.app-shell main.tv-screen .tv-head b{
+  color:#fff;
+}
+
