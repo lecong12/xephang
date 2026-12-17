@@ -346,3 +346,83 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+/* TV display: remove oversized dark-blue canvas and use a clean light layout */
+.tv-screen{
+  width:min(1500px,calc(100% - 32px));
+  min-height:0;
+  margin:18px auto;
+  padding:18px;
+  background:#f4f7fc;
+  color:#24364b;
+  border:1px solid #e1e8f1;
+  border-radius:14px;
+  box-shadow:0 8px 24px #19395b0a;
+}
+.tv-title{
+  padding:clamp(18px,2.2vw,30px);
+  border-radius:11px;
+  background:linear-gradient(115deg,#214b9f,#3567cf);
+}
+.tv-title span{color:#dce8ff}
+.tv-title h1{color:#fff}
+.tv-summary{gap:12px;margin:14px 0}
+.tv-summary div{
+  background:#fff;
+  border:1px solid #e2e9f2;
+  border-radius:10px;
+  padding:13px;
+  box-shadow:0 3px 10px #19395b08;
+}
+.tv-summary small{color:#71839c}
+.tv-summary b{color:#2859a8}
+.tv-table{
+  background:#fff;
+  border:1px solid #e1e8f1;
+  border-radius:10px;
+}
+.tv-row{
+  background:#fff;
+  color:#29415f;
+  border-bottom:1px solid #e7edf4;
+}
+.tv-row:last-child{border-bottom:0}
+.tv-row strong{color:#bd555b}
+.tv-head{background:#eaf1fc;color:#294b7b}
+.tv-head b{color:#294b7b}
+.tv-footer{
+  margin-top:12px;
+  padding:14px 16px;
+  border:1px solid #dce7f7;
+  border-radius:10px;
+  background:#eaf2ff;
+  color:#315b96;
+  letter-spacing:0;
+}
+@media(max-width:600px){
+  .tv-screen{
+    width:calc(100% - 20px);
+    min-height:0;
+    margin:10px auto 18px;
+    padding:10px;
+    background:#f4f7fc;
+    border-radius:12px;
+  }
+  .tv-title{padding:16px 10px}
+  .tv-title span{font-size:9px}
+  .tv-title h1{font-size:clamp(16px,4.5vw,22px);line-height:1.35}
+  .tv-summary{gap:7px;margin:10px 0}
+  .tv-summary div{padding:10px 5px}
+  .tv-summary small{font-size:8px}
+  .tv-summary b{font-size:20px}
+  .tv-table{border-radius:8px}
+  .tv-row{min-width:540px}
+  .tv-footer{font-size:10px;line-height:1.5;padding:12px 9px}
+}
+@media(min-width:1200px) and (min-height:700px){
+  .tv-screen{
+    min-height:0;
+    background:#f4f7fc;
+    padding:22px;
+  }
+}
+
