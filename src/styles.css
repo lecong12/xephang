@@ -526,3 +526,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   color:#fff;
 }
 
+
+/* Compact system status on the admin overview */
+.admin-status-line{display:flex;align-items:center;gap:9px;padding:9px 13px;background:#eaf3ff;border:1px solid #dce9f8;border-radius:9px;color:#456487;font-size:11px;min-height:38px}
+.admin-status-line i{width:8px;height:8px;border-radius:50%;background:#31b77b;flex:0 0 auto}
+.admin-status-line b{font-weight:700;color:#31577f}
+.admin-status-line span{margin-left:auto;color:#8494a8;font-size:10px}
+@media(max-width:560px){.admin-main{gap:11px}.admin-status-line{padding:7px 11px;min-height:34px}.admin-status-line span{font-size:9px}}
