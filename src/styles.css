@@ -53,3 +53,13 @@
 .citizen-qr-copy{min-width:0;flex:1}.citizen-qr-copy h2{font-size:16px;color:#29476c;margin:7px 0}.citizen-qr-copy p{font-size:10px;line-height:1.7;color:#71839a;max-width:520px;margin:0 0 9px}.citizen-qr-url{font-size:10px;color:#3c68a6;font-weight:700;overflow-wrap:anywhere}
 .citizen-qr-code{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px;background:#fff;border:1px solid #e5ebf3;border-radius:10px}.citizen-qr-code b{font-size:8px;letter-spacing:.4px;color:#526b8b}
 @media(max-width:560px){.citizen-qr-access{align-items:center;gap:12px;padding:13px}.citizen-qr-code{padding:7px}.citizen-qr-code svg{width:104px;height:104px}.citizen-qr-copy h2{font-size:13px}.citizen-qr-copy p{font-size:9px}}
+
+/* Multi-counter procedure assignment */
+.counter-assignment{grid-column:1/-1;min-width:0;margin:8px 0 0;padding:16px;border:1px solid var(--border,#dfe5ec);border-radius:12px;background:var(--surface-soft,#f8fafc)}
+.counter-assignment legend{padding:0 7px;font-weight:700;color:var(--text,#172033)}
+.counter-assignment>p{margin:0 0 12px;color:var(--muted,#667085);font-size:13px}
+.counter-assignment>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
+.counter-assignment>div>label{display:flex;align-items:center;gap:9px;min-height:42px;padding:9px 11px;border:1px solid var(--border,#dfe5ec);border-radius:9px;background:var(--surface,#fff);cursor:pointer}
+.counter-assignment input[type=checkbox]{width:17px;height:17px;accent-color:var(--primary,#1769aa);flex:0 0 auto}
+.counter-assignment label span{font-size:13px}
+@media(max-width:640px){.counter-assignment>div{grid-template-columns:1fr}.counter-assignment{padding:12px}}
