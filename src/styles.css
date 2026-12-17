@@ -449,3 +449,50 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   }
 }
 
+/* TV display canvas: retain the dark navy identity, while keeping its
+   height content-driven so no oversized empty panel is introduced. */
+.app-shell main.tv-screen{
+  min-height:0 !important;
+  height:auto !important;
+  background:#071b50 !important;
+  background-image:none !important;
+  color:#fff !important;
+  box-shadow:none !important;
+  border-color:#071b50 !important;
+}
+.app-shell main.tv-screen .tv-title{
+  background:linear-gradient(115deg,#214b9f,#3567cf);
+}
+.app-shell main.tv-screen .tv-summary div{
+  background:#153873;
+  border-color:#234a87;
+}
+.app-shell main.tv-screen .tv-summary small{color:#c8d8f5}
+.app-shell main.tv-screen .tv-summary b{color:#fff}
+.app-shell main.tv-screen .tv-table{
+  background:#fff;
+  border-color:#d8e3f2;
+}
+.app-shell main.tv-screen .tv-row{
+  background:#f1f5ff;
+  color:#29415f;
+  border-color:#d8e3f2;
+}
+.app-shell main.tv-screen .tv-head{
+  background:#214b9f;
+  color:#fff;
+}
+.app-shell main.tv-screen .tv-head b{color:#fff}
+.app-shell main.tv-screen .tv-footer{
+  background:#153873;
+  border-color:#234a87;
+  color:#fff;
+}
+@media(max-width:600px){
+  .app-shell main.tv-screen{
+    min-height:0 !important;
+    height:auto !important;
+    background:#071b50 !important;
+  }
+}
+
