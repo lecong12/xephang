@@ -207,3 +207,142 @@
   .staff-counter-panel .staff-panel-heading .text-button{font-size:9px;white-space:nowrap}
 }
 
+/* =========================================================
+   Responsive system-wide rules
+   Targets: small phones, phones, tablets, laptops, desktops
+   and large TV displays. Keep this block last in the file.
+   ========================================================= */
+:root{
+  --layout-max:1440px;
+  --page-gutter:clamp(12px,2.2vw,32px);
+  --control-height:42px;
+}
+img,svg,video,canvas{max-width:100%}
+button,a,input,select,textarea{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #7da5f5;outline-offset:2px
+}
+.page,.notice,.error-banner{max-width:var(--layout-max)}
+.page{width:min(var(--layout-max),calc(100% - var(--page-gutter)*2))}
+.panel,.ticket-card,.staff-counter-panel,.staff-queue-panel,.admin-main>.panel{min-width:0}
+.form-grid input,.login-card input,.admin-form-grid input,.admin-form-grid select,.report-date input{
+  min-width:0;min-height:var(--control-height)
+}
+.procedure-item,.staff-ticket,.staff-counter-card,.admin-stats>div{overflow-wrap:anywhere}
+.admin-table-wrap,.tv-table{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+
+/* Wide desktops and large monitors */
+@media(min-width:1441px){
+  .page{width:min(1440px,calc(100% - 64px))}
+  .topbar{padding-left:max(32px,calc((100vw - 1440px)/2));padding-right:max(32px,calc((100vw - 1440px)/2))}
+  .staff-counter-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .staff-counter-card{padding:17px}
+  .staff-counter-card h3{font-size:13px}
+  .staff-counter-card p,.staff-counter-card footer{font-size:11px}
+  .admin-workspace{grid-template-columns:245px minmax(0,1fr);gap:22px}
+  .admin-main>.panel{padding:24px}
+}
+
+/* Standard laptop / small desktop */
+@media(min-width:1024px) and (max-width:1280px){
+  .page{width:calc(100% - 40px)}
+  .staff-counter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .admin-workspace{grid-template-columns:205px minmax(0,1fr);gap:14px}
+  .admin-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .admin-stats>div{padding:12px}
+}
+
+/* Tablet portrait and landscape */
+@media(min-width:601px) and (max-width:1023px){
+  .page{width:calc(100% - 36px);margin-top:20px}
+  .topbar{gap:12px;padding:12px 18px}
+  .brand{min-width:190px}
+  .topbar nav{gap:2px}
+  .topbar nav button{padding:9px 8px;font-size:10px}
+  .procedure-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .staff-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .staff-counter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-workspace{grid-template-columns:175px minmax(0,1fr);gap:12px}
+  .admin-sidebar{padding:8px}
+  .admin-sidebar button{padding:10px 7px;font-size:10px}
+  .admin-main>.panel{padding:15px}
+  .admin-overview-grid{grid-template-columns:1fr}
+  .tv-screen{width:calc(100% - 24px)}
+}
+
+/* Phones: keep every content area inside the viewport */
+@media(max-width:600px){
+  :root{--page-gutter:10px;--control-height:44px}
+  body{font-size:14px}
+  .page,.notice,.error-banner{max-width:none}
+  .page{width:calc(100% - 20px)}
+  .panel,.ticket-card{min-width:0}
+  .form-grid input,.login-card input,.admin-form-grid input,.admin-form-grid select,.report-date input{
+    font-size:16px; /* prevents iOS Safari auto-zoom on focus */
+  }
+  .primary-button,.secondary-button,.header-logout,.staff-tool-button{min-height:40px}
+  .citizen-qr-access{min-width:0}
+  .citizen-qr-copy{overflow-wrap:anywhere}
+  .citizen-qr-code{max-width:36%;min-width:92px}
+  .citizen-qr-code svg{max-width:100%;height:auto}
+  .ticket-card,.detail-modal{max-width:100%}
+  .ticket-banner{padding:16px 10px}
+  .detail-modal{width:100%;max-width:560px}
+  .admin-table{min-width:600px}
+  .admin-edit-form{min-width:0;padding:12px}
+  .admin-form-grid label{min-width:0}
+  .admin-welcome h2{font-size:17px;line-height:1.35}
+  .admin-welcome p{line-height:1.55}
+  .staff-counter-card{min-width:0}
+  .staff-counter-card footer{align-items:center}
+  .site-footer{overflow-wrap:anywhere}
+}
+
+/* Very small phones */
+@media(max-width:360px){
+  .page{width:calc(100% - 16px)}
+  .topbar{padding-left:8px;padding-right:8px}
+  .brand{gap:6px}
+  .brand-mark{width:30px;height:30px;flex-basis:30px}
+  .sound-button{padding:6px}
+  .topbar nav button{min-height:40px;font-size:7px}
+  .topbar nav button svg{width:14px;height:14px}
+  .page-heading h1{font-size:19px}
+  .citizen-qr-access{gap:7px;padding:9px}
+  .citizen-qr-code{min-width:82px;padding:5px}
+  .citizen-qr-code svg{width:78px;height:78px}
+  .citizen-qr-copy h2{font-size:11px}
+  .citizen-qr-copy p{font-size:8px}
+  .staff-counter-grid{gap:6px}
+  .staff-counter-card{padding:8px}
+  .admin-stats>div{padding:8px}
+}
+
+/* Phone landscape: use the available width without excessive vertical gaps */
+@media(max-width:900px) and (orientation:landscape) and (max-height:500px){
+  .topbar{position:relative}
+  .topbar nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .page{margin-top:10px}
+  .modal-backdrop{align-items:flex-start;overflow:auto}
+  .detail-modal{max-height:none}
+  .tv-screen{min-height:calc(100vh - 16px)}
+}
+
+/* TV / public display mode */
+@media(min-width:1200px) and (min-height:700px){
+  .tv-screen{width:min(1800px,calc(100% - 48px));min-height:calc(100vh - 40px);padding:clamp(22px,2.2vw,42px)}
+  .tv-title{padding:clamp(22px,2.5vw,42px)}
+  .tv-title h1{font-size:clamp(28px,2.6vw,46px)}
+  .tv-summary{gap:18px;margin:20px 0}
+  .tv-summary div{padding:clamp(16px,1.5vw,26px)}
+  .tv-summary b{font-size:clamp(30px,2.6vw,46px)}
+  .tv-row{padding:clamp(17px,1.4vw,25px) 18px;font-size:clamp(15px,1.2vw,21px)}
+  .tv-footer{padding:22px;font-size:clamp(14px,1.2vw,20px)}
+}
+
+/* Respect device accessibility preferences */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
