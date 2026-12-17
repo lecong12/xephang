@@ -426,3 +426,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   }
 }
 
+/* Final override: remove the large colored area beneath the TV queue content */
+.app-shell main.tv-screen{
+  min-height:0 !important;
+  height:auto !important;
+  background:#fff !important;
+  background-image:none !important;
+  color:#24364b !important;
+  box-shadow:none !important;
+}
+.app-shell main.tv-screen .tv-title{
+  background:linear-gradient(115deg,#214b9f,#3567cf);
+}
+@media(max-width:600px){
+  .app-shell main.tv-screen{
+    min-height:0 !important;
+    height:auto !important;
+    margin-bottom:12px;
+    padding:10px;
+    background:#fff !important;
+    border:1px solid #e1e8f1;
+  }
+}
+
