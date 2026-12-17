@@ -65,7 +65,7 @@ export default function App(){
  useEffect(()=>{if(user&&profile)void loadStaff();},[user,profile,loadStaff]);
  const stats=useMemo(()=>counters.map(c=>{const rows=display.filter(x=>x.counter_id===c.id);return{counter:c,serving:rows.find(x=>x.status==='serving'),waiting:rows.filter(x=>x.status==='waiting').sort((a,b)=>a.created_at.localeCompare(b.created_at)),latest:rows.slice().sort((a,b)=>b.created_at.localeCompare(a.created_at))[0]};}),[counters,display]);
  const chosen=procedures.find(p=>p.id===procedureId),chosenCounter=counters.find(c=>c.id===chosen?.counter_id);
- const filtered=procedures.filter(p=>p.name.toLocaleLowerCase('vi').includes(search.toLocaleLowerCase('vi')));
+ const filtered=procedures.filter(p=>p.name.toLocaleLowerCase('vi').includes(search.toLocaleLowerCase('vi'))||procedureGroups.some(g=>g.ids.includes(p.id)&&g.name.toLocaleLowerCase('vi').includes(search.toLocaleLowerCase('vi'))));
  const groupedProcedures=procedureGroups.map(g=>({...g,items:filtered.filter(p=>g.ids.includes(p.id))})).filter(g=>g.items.length);
  const unlockSpeech=()=>{if(!('speechSynthesis'in window))return;try{window.speechSynthesis.resume();}catch{}};
  const speak=(s:string)=>{if(!sound||!('speechSynthesis'in window))return;try{const synth=window.speechSynthesis;synth.cancel();synth.resume();const u=new SpeechSynthesisUtterance(s);u.lang='vi-VN';u.rate=.8;u.volume=1;u.pitch=1;const voices=synth.getVoices();const v=voices.find(x=>x.lang.toLowerCase()==='vi-vn')||voices.find(x=>x.lang.toLowerCase().startsWith('vi'));if(v)u.voice=v;u.onerror=()=>setError('Trình duyệt không phát được giọng đọc. Hãy kiểm tra âm lượng thiết bị và quyền âm thanh.');synth.speak(u);}catch{setError('Không thể khởi tạo giọng đọc trên trình duyệt này.');}};
