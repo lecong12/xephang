@@ -17,7 +17,7 @@ type Tab='citizen'|'staff'|'display'|'admin';
 type AdminSection='overview'|'counters'|'procedures'|'staff'|'reports'|'settings';
 const time=(v?:string|null)=>v?new Date(v).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):'—';
 const date=(v?:string|null)=>v?new Date(v).toLocaleDateString('vi-VN'):'—';
-const counterLabel=(code?:string|null)=>{const m=code?.match(/^Q(\d+)$/i);return m?'Số '+m[1]:code||'—';};
+const counterLabel=(code?:string|null)=>{const m=code?.match(/^Q(\d+)$/i);return m?m[1]:code||'—';};
 const procedureGroups=[{name:'Hộ tịch',ids:[1,2,19,3,20,22]},{name:'Chứng thực',ids:[4,21]},{name:'Đất đai – xây dựng',ids:[5,23,6,24]},{name:'Hộ kinh doanh',ids:[9,27,28]},{name:'An sinh xã hội – người có công',ids:[7,26,25,8]}];
 
 export default function App(){
