@@ -1,4 +1,4 @@
-import {useCallback,useEffect,useMemo,useState} from 'react';
+import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {createClient,type User} from '@supabase/supabase-js';
 import {QRCodeSVG} from 'qrcode.react';
 import {Building2,CheckCircle2,ChevronRight,Clock3,FileText,Info,List,LogIn,LogOut,Monitor,RefreshCw,Search,Star,Ticket,Volume2,VolumeX,X} from 'lucide-react';
@@ -28,6 +28,7 @@ export default function App(){
  const [ticketId,setTicketId]=useState(()=>localStorage.getItem('xephang_ticket_id')||''),[ticket,setTicket]=useState<Detail|null>(null);
  const [detailOpen,setDetailOpen]=useState(false),[queueOpen,setQueueOpen]=useState(false),[loading,setLoading]=useState(false);
  const [error,setError]=useState(''),[notice,setNotice]=useState('Hệ thống sẵn sàng phục vụ'),[sound,setSound]=useState(true);
+ const actionInFlight=useRef(false);
  const [user,setUser]=useState<User|null>(null),[profile,setProfile]=useState<Profile|null>(null);
  const [loginEmail,setLoginEmail]=useState(''),[password,setPassword]=useState('');
  const [adminSection,setAdminSection]=useState<AdminSection>('overview');
@@ -77,7 +78,7 @@ export default function App(){
  };
  const signIn=async()=>{if(!db)return;const {error:e}=await db.auth.signInWithPassword({email:loginEmail,password});if(e)setError(e.message);else{setPassword('');setError('');}};
  const signOut=async()=>{await db?.auth.signOut();setProfile(null);setTickets([]);setTab('citizen');};
- const act=async(t:TicketRow,a:'call'|'recall'|'done'|'skip')=>{if(!db)return;const shouldSpeak=(a==='call'||a==='recall')&&sound;const {error:e}=await db.rpc('staff_queue_action',{p_ticket_id:t.id,p_action:a,p_target_counter_id:null});if(e){if(shouldSpeak&&'speechSynthesis'in window)window.speechSynthesis.cancel();setError(e.message);return;}setNotice('Đã cập nhật số '+t.ticket_code);if(a==='call'||a==='recall'){const counter=counters.find(c=>c.id===t.counter_id);speak('Mời khách hàng có số thứ tự '+t.ticket_code+' đến quầy số '+(counterLabel(counter?.code)||t.counter_id)+'.');}await loadStaff();await loadPublic();};
+ const act=async(t:TicketRow,a:'call'|'recall'|'done'|'skip')=>{if(!db||actionInFlight.current)return;actionInFlight.current=true;const shouldSpeak=(a==='call'||a==='recall')&&sound;if(shouldSpeak)unlockSpeech();try{const {error:e}=await db.rpc('staff_queue_action',{p_ticket_id:t.id,p_action:a,p_target_counter_id:null});if(e){if(shouldSpeak&&'speechSynthesis'in window)window.speechSynthesis.cancel();setError(e.message);return;}setNotice('Đã cập nhật số '+t.ticket_code);if(shouldSpeak){const counter=counters.find(c=>c.id===t.counter_id);speak('Mời khách hàng có số thứ tự '+t.ticket_code+' đến quầy số '+(counterLabel(counter?.code)||t.counter_id)+'.');}await loadStaff();await loadPublic();}finally{actionInFlight.current=false;}};
  const loadAdminData=useCallback(async()=>{
   if(!db||!user||profile?.role!=='admin')return;
   const [c,p,a,s,t]=await Promise.all([
