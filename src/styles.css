@@ -548,3 +548,47 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .staff-heading-actions .secondary-button:first-child{grid-column:auto!important;}
  .staff-heading-actions .staff-tool-button{width:100%;min-width:0;min-height:40px;padding:8px 6px;font-size:10px;}
 }
+
+
+/* =========================================================
+   THEME SYSTEM — shared light/dark tokens and component rules
+   ========================================================= */
+.app-shell{--surface:#ffffff;--surface-soft:#f7f9fc;--surface-muted:#eef3fb;--page-bg:#f4f7fc;--text:#24364b;--text-strong:#1d3658;--text-muted:#7b899b;--border:#e3eaf2;--border-soft:#edf1f6;--accent:#315fc5;--accent-soft:#eaf1ff;--accent-text:#2859ba;--input-bg:#ffffff;--shadow:0 8px 24px #1c3c6509;background:var(--page-bg);color:var(--text);min-height:100vh;transition:background-color .2s,color .2s}
+.app-shell[data-theme="dark"]{color-scheme:dark;--surface:#172338;--surface-soft:#1c2b42;--surface-muted:#243650;--page-bg:#0d1728;--text:#dce6f3;--text-strong:#f0f5fc;--text-muted:#a4b3c7;--border:#30425b;--border-soft:#293b53;--accent:#82a9ff;--accent-soft:#23395d;--accent-text:#a9c4ff;--input-bg:#111e31;--shadow:0 8px 24px #00000024}
+.app-shell[data-theme="dark"] .topbar,.app-shell[data-theme="dark"] .panel,.app-shell[data-theme="dark"] .ticket-card,.app-shell[data-theme="dark"] .staff-ticket,.app-shell[data-theme="dark"] .staff-summary>div,.app-shell[data-theme="dark"] .staff-counter-panel,.app-shell[data-theme="dark"] .staff-queue-panel,.app-shell[data-theme="dark"] .admin-stats>div,.app-shell[data-theme="dark"] .detail-modal,.app-shell[data-theme="dark"] .login-card,.app-shell[data-theme="dark"] .staff-counter-card{background:var(--surface);border-color:var(--border);color:var(--text);box-shadow:var(--shadow)}
+.app-shell[data-theme="dark"] .brand b,.app-shell[data-theme="dark"] .page-heading h1,.app-shell[data-theme="dark"] .section-title h2,.app-shell[data-theme="dark"] .citizen-form h3,.app-shell[data-theme="dark"] .staff-ticket h3,.app-shell[data-theme="dark"] .staff-counter-card h3,.app-shell[data-theme="dark"] .detail-row b,.app-shell[data-theme="dark"] .login-card h1{color:var(--text-strong)}
+.app-shell[data-theme="dark"] .brand span,.app-shell[data-theme="dark"] .page-heading p,.app-shell[data-theme="dark"] .section-title p,.app-shell[data-theme="dark"] .staff-ticket p,.app-shell[data-theme="dark"] .staff-ticket small,.app-shell[data-theme="dark"] .staff-summary em,.app-shell[data-theme="dark"] .admin-stats small,.app-shell[data-theme="dark"] .form-grid label,.app-shell[data-theme="dark"] .login-card label,.app-shell[data-theme="dark"] .detail-row span,.app-shell[data-theme="dark"] .citizen-qr-copy p{color:var(--text-muted)}
+.app-shell[data-theme="dark"] .topbar{background:var(--surface);border-color:var(--border);box-shadow:0 3px 12px #0003}
+.app-shell[data-theme="dark"] .topbar nav button,.app-shell[data-theme="dark"] .sound-button,.app-shell[data-theme="dark"] .theme-toggle{color:var(--text-muted)}
+.app-shell[data-theme="dark"] .topbar nav button.active{background:var(--accent-soft);color:var(--accent-text)}
+.app-shell[data-theme="dark"] .brand-mark,.app-shell[data-theme="dark"] .staff-summary-icon.blue{background:#263c60;color:#a9c4ff}
+.app-shell[data-theme="dark"] .notice{background:#1d3554;color:#c3d8f8}
+.app-shell[data-theme="dark"] .error-banner{background:#482b32;border-color:#74404a;color:#ffc2c5}
+.app-shell[data-theme="dark"] .counter-count,.app-shell[data-theme="dark"] .count-pill{background:var(--surface-muted);color:var(--text-muted)}
+.app-shell[data-theme="dark"] .secondary-button,.app-shell[data-theme="dark"] .staff-tool-button{background:var(--surface-muted);border-color:var(--border);color:#d6e4f7}
+.app-shell[data-theme="dark"] .procedure-item,.app-shell[data-theme="dark"] .ticket-links button,.app-shell[data-theme="dark"] .admin-row,.app-shell[data-theme="dark"] .queue-link{background:var(--surface);border-color:var(--border);color:var(--text)}
+.app-shell[data-theme="dark"] .procedure-item.chosen,.app-shell[data-theme="dark"] .selected-summary,.app-shell[data-theme="dark"] .citizen-qr-access{background:var(--accent-soft);border-color:#3d5b88;color:var(--text)}
+.app-shell[data-theme="dark"] .procedure-item small,.app-shell[data-theme="dark"] .selected-summary small,.app-shell[data-theme="dark"] .selected-summary b,.app-shell[data-theme="dark"] .citizen-qr-url{color:var(--text-muted)}
+.app-shell[data-theme="dark"] .search-box,.app-shell[data-theme="dark"] .form-grid input,.app-shell[data-theme="dark"] .login-card input{background:var(--input-bg);border-color:var(--border);color:var(--text)}
+.app-shell[data-theme="dark"] .search-box input{background:transparent;color:var(--text)}
+.app-shell[data-theme="dark"] .ticket-banner{background:#382d35;border-color:#62454c}
+.app-shell[data-theme="dark"] .ticket-grid,.app-shell[data-theme="dark"] .ticket-grid>div,.app-shell[data-theme="dark"] .detail-row,.app-shell[data-theme="dark"] .citizen-form{border-color:var(--border)}
+.app-shell[data-theme="dark"] .ticket-status{background:#1d3554;border-color:#34537e;color:#c6dcff}
+.app-shell[data-theme="dark"] .ticket-status.called{background:#173c35;border-color:#28614f;color:#a9ebd0}
+.app-shell[data-theme="dark"] .privacy-note,.app-shell[data-theme="dark"] .modal-note{background:var(--surface-soft);color:var(--text-muted)}
+.app-shell[data-theme="dark"] .detail-modal>header{background:#203653;border-color:var(--border)}
+.app-shell[data-theme="dark"] .detail-modal>header h2{color:var(--text-strong)}
+.app-shell[data-theme="dark"] .citizen-qr-code{background:var(--surface);border-color:var(--border)}
+.app-shell[data-theme="dark"] .staff-summary b,.app-shell[data-theme="dark"] .admin-stats b{color:#a9c4ff}
+.app-shell[data-theme="dark"] .staff-summary-icon.green{background:#193e36;color:#8de0bd}.app-shell[data-theme="dark"] .staff-summary-icon.purple{background:#342b50;color:#c8b4ff}.app-shell[data-theme="dark"] .staff-summary-icon.orange{background:#493522;color:#ffc17c}
+.app-shell[data-theme="dark"] .staff-counter-card footer,.app-shell[data-theme="dark"] .admin-row span{color:var(--text-muted)}
+.app-shell[data-theme="dark"] .site-footer{color:var(--text-muted)}
+.app-shell[data-theme="dark"] .admin-workspace,.app-shell[data-theme="dark"] .admin-sidebar,.app-shell[data-theme="dark"] .admin-content{color:var(--text)}
+.app-shell[data-theme="dark"] .admin-sidebar button{color:var(--text-muted)}
+.app-shell[data-theme="dark"] .admin-sidebar button.active{background:var(--accent-soft);color:var(--accent-text)}
+.app-shell[data-theme="dark"] .primary-button{background:#4775d5;color:#fff}
+.app-shell[data-theme="dark"] .text-button{color:var(--text-muted)}
+.theme-toggle{border:1px solid #e2e8f0;background:transparent;color:#64748b;border-radius:9px;padding:9px 11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:700;white-space:nowrap}
+.theme-toggle svg{width:17px;height:17px}
+.app-shell[data-theme="dark"] .theme-toggle{border-color:var(--border);background:var(--surface-muted);color:#e5edf9}
+@media(max-width:850px){.theme-toggle{padding:8px 9px;gap:4px;font-size:10px}}
