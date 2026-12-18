@@ -670,3 +670,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .app-shell[data-theme="dark"] .admin-counter-card-foot{border-top-color:var(--border);color:var(--text-muted)}
 .app-shell[data-theme="dark"] .admin-counter-card-foot>span:last-child b{color:#a9c4ff}
 @media(min-width:900px){.admin-counter-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.procedure-item b{font-weight:400}
+.procedure-filter-row{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:-2px 0 12px;color:var(--text-muted,#8a9ab0);font-size:11px}
+.procedure-filter-row select{max-width:min(100%,320px);min-height:38px;padding:8px 32px 8px 11px;border:1px solid var(--border,#dce5f0);border-radius:8px;background:var(--input-bg,#fff);color:var(--text,#24364b);font:inherit}
+.procedure-item:disabled{cursor:not-allowed;opacity:.72}
+.procedure-item.unavailable{background:var(--surface-soft,#f5f8fc)}
+.procedure-item.unavailable small{color:var(--text-muted,#718096)}
