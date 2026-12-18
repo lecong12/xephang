@@ -234,6 +234,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .form-grid input,.login-card input,.admin-form-grid input,.admin-form-grid select,.report-date input{
   min-width:0;min-height:var(--control-height)
 }
+.citizen-form .form-grid input{font-weight:400}
 .procedure-item,.staff-ticket,.staff-counter-card,.admin-stats>div{overflow-wrap:anywhere}
 .admin-table-wrap,.tv-table{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 
