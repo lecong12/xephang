@@ -624,3 +624,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .app-shell[data-theme="dark"] .admin-main h2,.app-shell[data-theme="dark"] .admin-main h3,.app-shell[data-theme="dark"] .admin-main strong{color:var(--text-strong)}
 .app-shell[data-theme="dark"] .admin-main .secondary-button{background:var(--surface-muted);border-color:var(--border);color:#dce8f8}
 .app-shell[data-theme="dark"] .admin-main .text-button{color:#a9c4ff}
+
+/* Dark-mode contrast fix for admin overview counter list and quick links */
+.app-shell[data-theme="dark"] .admin-overview-grid>.panel{background:var(--surface)!important;border-color:var(--border)!important;color:var(--text)}
+.app-shell[data-theme="dark"] .admin-counter-line{border-top-color:var(--border)!important}
+.app-shell[data-theme="dark"] .admin-counter-name b{color:var(--text-strong)!important}
+.app-shell[data-theme="dark"] .admin-counter-name small,
+.app-shell[data-theme="dark"] .admin-counter-queue small{color:var(--text-muted)!important}
+.app-shell[data-theme="dark"] .admin-counter-queue b{color:#9bbaff!important}
+.app-shell[data-theme="dark"] .admin-counter-icon{background:#263b5c!important;color:#a9c4ff!important}
+.app-shell[data-theme="dark"] .admin-state.on{background:#193e35!important;color:#9be2c0!important}
+.app-shell[data-theme="dark"] .admin-state.off{background:#343e4e!important;color:#c0cad8!important}
+.app-shell[data-theme="dark"] .admin-quick-link{background:var(--surface)!important;border-top-color:var(--border)!important;color:var(--text-strong)!important}
+.app-shell[data-theme="dark"] .admin-quick-link>span{background:#263b5c!important;color:#a9c4ff!important}
+.app-shell[data-theme="dark"] .admin-quick-link>svg{color:var(--text-muted)!important}
+.app-shell[data-theme="dark"] .admin-quick-link:hover{background:var(--surface-muted)!important}
