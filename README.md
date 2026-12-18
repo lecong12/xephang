@@ -51,7 +51,7 @@ npm run preview  # xem thử bản build trên máy
 
 Ứng dụng cần các bảng và RPC tương ứng với những thao tác trong giao diện, gồm lấy vé, tra cứu vé, thao tác hàng đợi và phân công thủ tục cho quầy. Ứng dụng cũng đọc dữ liệu quầy, thủ tục, hồ sơ cán bộ và `queue_display`. Hãy triển khai schema, RPC, RLS và cấu hình Realtime ở dự án Supabase trước khi sử dụng.
 
-Tài khoản cán bộ cần tồn tại trong Supabase Auth và có hồ sơ hoạt động trong `staff_profiles`. Vai trò `admin` có quyền quản trị; vai trò cán bộ được giới hạn theo quầy được phân công.
+Tài khoản cán bộ cần tồn tại trong Supabase Auth và có hồ sơ hoạt động trong `staff_profiles`. Vai trò `admin` có quyền quản trị; vai trò cán bộ được giới hạn theo quầy được phân công..
 
 Chỉ đặt URL dự án và khóa công khai (`anon`/publishable) trong biến `VITE_`. Không đưa `service_role` hoặc khóa bí mật vào mã frontend hay biến môi trường có tiền tố `VITE_`.
 
