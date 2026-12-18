@@ -592,3 +592,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .theme-toggle svg{width:17px;height:17px}
 .app-shell[data-theme="dark"] .theme-toggle{border-color:var(--border);background:var(--surface-muted);color:#e5edf9}
 @media(max-width:850px){.theme-toggle{padding:8px 9px;gap:4px;font-size:10px}}
+
+/* Dark theme completion: admin workspace, navigation and all admin surfaces */
+.app-shell[data-theme="dark"] .admin-sidebar,
+.app-shell[data-theme="dark"] .admin-main>.panel,
+.app-shell[data-theme="dark"] .admin-sidebar .admin-side-title,
+.app-shell[data-theme="dark"] .admin-stats>div{background:var(--surface);border-color:var(--border);color:var(--text);box-shadow:var(--shadow)}
+.app-shell[data-theme="dark"] .admin-sidebar button{background:transparent;color:var(--text-muted)}
+.app-shell[data-theme="dark"] .admin-sidebar button>span{background:var(--surface-muted);color:#a9c4ff}
+.app-shell[data-theme="dark"] .admin-sidebar button svg{color:var(--text-muted)}
+.app-shell[data-theme="dark"] .admin-sidebar button.selected{background:var(--accent-soft);color:var(--accent-text)}
+.app-shell[data-theme="dark"] .admin-sidebar button.selected>span{background:#304d79;color:#c5d9ff}
+.app-shell[data-theme="dark"] .admin-side-title{color:var(--text-muted)}
+.app-shell[data-theme="dark"] .admin-status-line{background:#1d3554;border-color:#34537e;color:#c3d8f8}
+.app-shell[data-theme="dark"] .admin-status-line b{color:#e0ecff}
+.app-shell[data-theme="dark"] .admin-status-line span{color:#a9bdd8}
+.app-shell[data-theme="dark"] .header-logout{background:var(--surface-muted);border-color:var(--border);color:#dce8f8}
+.app-shell[data-theme="dark"] .header-logout:hover{background:#304766;color:#fff}
+.app-shell[data-theme="dark"] .admin-welcome{background:linear-gradient(110deg,#172d4c,#23436d);color:#edf4ff}
+.app-shell[data-theme="dark"] .admin-welcome h1,.app-shell[data-theme="dark"] .admin-welcome p{color:#edf4ff}
+.app-shell[data-theme="dark"] .admin-row{border-color:var(--border-soft)}
+.app-shell[data-theme="dark"] .admin-stats>div span{color:var(--text-muted)}
+.app-shell[data-theme="dark"] .admin-main input,.app-shell[data-theme="dark"] .admin-main select,.app-shell[data-theme="dark"] .admin-main textarea{background:var(--input-bg);border-color:var(--border);color:var(--text)}
+.app-shell[data-theme="dark"] .admin-main table,.app-shell[data-theme="dark"] .admin-main th,.app-shell[data-theme="dark"] .admin-main td{border-color:var(--border)}
+.app-shell[data-theme="dark"] .admin-main th{background:var(--surface-muted);color:#dce8f8}
+.app-shell[data-theme="dark"] .admin-main td{color:var(--text)}
+.app-shell[data-theme="dark"] .admin-main tr{background:var(--surface)}
+.app-shell[data-theme="dark"] .admin-main tr:nth-child(even){background:var(--surface-soft)}
+.app-shell[data-theme="dark"] .admin-main .panel,.app-shell[data-theme="dark"] .admin-main article,.app-shell[data-theme="dark"] .admin-main .card{background:var(--surface);border-color:var(--border);color:var(--text)}
+.app-shell[data-theme="dark"] .admin-main label,.app-shell[data-theme="dark"] .admin-main small,.app-shell[data-theme="dark"] .admin-main p{color:var(--text-muted)}
+.app-shell[data-theme="dark"] .admin-main h2,.app-shell[data-theme="dark"] .admin-main h3,.app-shell[data-theme="dark"] .admin-main strong{color:var(--text-strong)}
+.app-shell[data-theme="dark"] .admin-main .secondary-button{background:var(--surface-muted);border-color:var(--border);color:#dce8f8}
+.app-shell[data-theme="dark"] .admin-main .text-button{color:#a9c4ff}
