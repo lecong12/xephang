@@ -1,7 +1,7 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {createClient,type User} from '@supabase/supabase-js';
 import {QRCodeSVG} from 'qrcode.react';
-import {Building2,CheckCircle2,ChevronRight,Clock3,FileText,Info,List,LogIn,LogOut,Monitor,RefreshCw,Search,Star,Ticket,Volume2,VolumeX,X} from 'lucide-react';
+import {Building2,CheckCircle2,ChevronRight,Clock3,FileText,Info,List,LogIn,LogOut,Monitor,Moon,RefreshCw,Search,Star,Sun,Ticket,Volume2,VolumeX,X} from 'lucide-react';
 import './styles.css';
 
 const url=import.meta.env.VITE_SUPABASE_URL as string|undefined;
@@ -22,6 +22,8 @@ const procedureGroups=[{name:'Hộ tịch',ids:[1,2,19,3,20,22]},{name:'Chứng 
 
 export default function App(){
  const [tab,setTab]=useState<Tab>('citizen'),[counters,setCounters]=useState<Counter[]>([]),[procedures,setProcedures]=useState<Procedure[]>([]);
+ const [theme,setTheme]=useState<'light'|'dark'>(()=>localStorage.getItem('xephang_theme')==='dark'?'dark':'light');
+ useEffect(()=>{localStorage.setItem('xephang_theme',theme);},[theme]);
  const [tickets,setTickets]=useState<TicketRow[]>([]),[display,setDisplay]=useState<Display[]>([]);
  const [procedureId,setProcedureId]=useState<number|null>(null),[search,setSearch]=useState('');
  const [name,setName]=useState(''),[phone,setPhone]=useState(''),[email,setEmail]=useState('');
@@ -110,8 +112,8 @@ export default function App(){
  const adminFilteredTickets=allAdminTickets.filter(t=>(t.ticket_code+' '+(t.citizen_name||'')+' '+t.status).toLocaleLowerCase('vi').includes(adminSearch.toLocaleLowerCase('vi')));
  const allTabs=[{id:'citizen' as Tab,label:'Lấy số',icon:Ticket},{id:'staff' as Tab,label:'Cán bộ',icon:Building2},{id:'display' as Tab,label:'Màn hình TV',icon:Monitor},{id:'admin' as Tab,label:'Quản trị',icon:List}];
  const tabs=allTabs.filter(t=>!user||!profile||t.id==='citizen'||t.id==='display'||t.id==='staff'||(profile.role==='admin'&&t.id==='admin'));
- return <div className="app-shell">
-  <header className="topbar"><div className="brand"><div className="brand-mark"><Building2/></div><div><b>TRUNG TÂM PHỤC VỤ HÀNH CHÍNH CÔNG</b><span>HỆ THỐNG XẾP HÀNG TỰ ĐỘNG</span></div></div><nav>{tabs.map(t=><button key={t.id} className={tab===t.id?'active':''} onClick={()=>setTab(t.id)}><t.icon size={17}/>{t.label}</button>)}</nav><button className="sound-button" onClick={()=>setSound(x=>!x)} aria-label={sound?'Tắt âm thanh':'Bật âm thanh'}>{sound?<Volume2/>:<VolumeX/>}</button>{user&&profile&&<button className="header-logout" onClick={signOut}><LogOut/><span>Đăng xuất</span></button>}</header>
+ return <div className="app-shell" data-theme={theme}>
+  <header className="topbar"><div className="brand"><div className="brand-mark"><Building2/></div><div><b>TRUNG TÂM PHỤC VỤ HÀNH CHÍNH CÔNG</b><span>HỆ THỐNG XẾP HÀNG TỰ ĐỘNG</span></div></div><nav>{tabs.map(t=><button key={t.id} className={tab===t.id?'active':''} onClick={()=>setTab(t.id)}><t.icon size={17}/>{t.label}</button>)}</nav><button className="sound-button" onClick={()=>setSound(x=>!x)} aria-label={sound?'Tắt âm thanh':'Bật âm thanh'}>{sound?<Volume2/>:<VolumeX/>}</button><button className="theme-toggle" onClick={()=>setTheme(x=>x==='light'?'dark':'light')} aria-label={theme==='light'?'Bật giao diện tối':'Bật giao diện sáng'} title={theme==='light'?'Giao diện tối':'Giao diện sáng'}>{theme==='light'?<Moon/>:<Sun/>}<span>{theme==='light'?'Tối':'Sáng'}</span></button>{user&&profile&&<button className="header-logout" onClick={signOut}><LogOut/><span>Đăng xuất</span></button>}</header>
   <div className="notice"><i/> {notice}</div>{error&&<div className="error-banner">{error}<button onClick={()=>setError('')}><X size={16}/></button></div>}
   {tab==='citizen'&&<main className="page">
    <section className="page-heading"><div><span className="eyebrow">DỊCH VỤ CÔNG TRỰC TUYẾN</span><h1>{ticket?'Vé điện tử của bạn':'Chọn quầy lấy số thứ tự'}</h1><p>{ticket?'Theo dõi lượt chờ và thời gian dự kiến đến lượt.':'Chọn thủ tục để hệ thống xác định quầy tiếp nhận.'}</p></div><span className="counter-count">{counters.length} quầy đang hoạt động</span></section>
