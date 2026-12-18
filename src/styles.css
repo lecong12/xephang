@@ -646,3 +646,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .issue-ticket-button svg{width:21px;height:21px;flex:0 0 auto}
 .issue-ticket-button:disabled{opacity:.48;box-shadow:none;filter:saturate(.65)}
 .app-shell[data-theme="dark"] .issue-ticket-button{background:linear-gradient(135deg,#376bd0,#4c86f2);border-color:#6595f5;color:#fff;box-shadow:0 7px 20px #0005}
+
+/* Admin overview: compact counter cards */
+.admin-counter-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.admin-counter-card{min-width:0;padding:12px;border:1px solid #e3eaf2;border-radius:12px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.admin-counter-card-head{display:flex;align-items:center;gap:7px;min-width:0}
+.admin-counter-card-head>b{font-size:12px;color:#315fc5;flex:1}
+.admin-counter-card .admin-counter-icon{width:29px;height:29px;border-radius:8px}
+.admin-counter-card .admin-counter-icon svg{width:15px}
+.admin-counter-card .admin-state{font-size:8px;padding:4px 6px}
+.admin-counter-card h3{font-size:11px;line-height:1.35;color:#324b68;margin:0;min-height:29px;overflow-wrap:anywhere}
+.admin-counter-card-foot{display:flex;justify-content:space-between;align-items:center;gap:5px;padding-top:7px;border-top:1px solid #edf1f6;color:#8795a6;font-size:9px}
+.admin-counter-card-foot>span:last-child b{font-size:14px;color:#315fc5}
+.app-shell[data-theme="dark"] .admin-counter-card{background:var(--surface-soft);border-color:var(--border);color:var(--text)}
+.app-shell[data-theme="dark"] .admin-counter-card h3{color:var(--text-strong)}
+.app-shell[data-theme="dark"] .admin-counter-card-foot{border-top-color:var(--border);color:var(--text-muted)}
+.app-shell[data-theme="dark"] .admin-counter-card-foot>span:last-child b{color:#a9c4ff}
+@media(min-width:900px){.admin-counter-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
