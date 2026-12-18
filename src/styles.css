@@ -639,3 +639,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .app-shell[data-theme="dark"] .admin-quick-link>span{background:#263b5c!important;color:#a9c4ff!important}
 .app-shell[data-theme="dark"] .admin-quick-link>svg{color:var(--text-muted)!important}
 .app-shell[data-theme="dark"] .admin-quick-link:hover{background:var(--surface-muted)!important}
+
+/* Citizen primary action: centered and visually prominent */
+.issue-ticket-button{display:flex!important;width:min(100%,360px);min-height:58px;margin:18px auto 2px;padding:15px 22px;border-radius:14px;background:linear-gradient(135deg,#2859bd,#3978e4);color:#fff;font-size:14px;font-weight:800;letter-spacing:.25px;box-shadow:0 7px 18px #2859bd35;border:1px solid #5b8ce9;transition:transform .15s,box-shadow .15s,filter .15s}
+.issue-ticket-button:not(:disabled):active{transform:translateY(1px);box-shadow:0 3px 9px #2859bd30}
+.issue-ticket-button svg{width:21px;height:21px;flex:0 0 auto}
+.issue-ticket-button:disabled{opacity:.48;box-shadow:none;filter:saturate(.65)}
+.app-shell[data-theme="dark"] .issue-ticket-button{background:linear-gradient(135deg,#376bd0,#4c86f2);border-color:#6595f5;color:#fff;box-shadow:0 7px 20px #0005}
