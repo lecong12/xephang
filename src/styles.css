@@ -541,3 +541,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .staff-heading-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:-2px 0 14px}
  .staff-tool-button{width:100%;min-width:0;min-height:42px;padding:9px 8px;font-size:10px}
 }
+
+/* Keep the two staff utility actions on one compact row on phones */
+@media(max-width:600px){
+ .staff-heading-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;gap:8px;width:100%;}
+ .staff-heading-actions .secondary-button:first-child{grid-column:auto!important;}
+ .staff-heading-actions .staff-tool-button{width:100%;min-width:0;min-height:40px;padding:8px 6px;font-size:10px;}
+}
