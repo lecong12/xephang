@@ -54,8 +54,8 @@ export default function App(){
   const assignments=(a.data||[]) as Array<{procedure_id:number;counter_id:number;is_primary:boolean}>;
   const mapped=(p.data||[]).map(row=>({...row,counter_ids:assignments.filter(x=>x.procedure_id===row.id).sort((x,y)=>Number(y.is_primary)-Number(x.is_primary)).map(x=>x.counter_id)})) as Procedure[];
   setCounters((c.data||[]) as Counter[]);setProcedures(mapped);setDisplay((d.data||[]) as Display[]);
-  const eligible=mapped.filter(p=>canTakeProcedure(p,(c.data||[]) as Counter[]));if(!eligible.some(p=>p.id===procedureId))setProcedureId(eligible[0]?.id??null);setError('');
- },[procedureId]);
+  setProcedureId(current=>current!==null&&mapped.some(p=>p.id===current)?current:null);setError('');
+ },[]);
  const loadTicket=useCallback(async(id:string)=>{
   if(!db||!id)return;const {data,error:e}=await db.rpc('get_ticket_details',{p_ticket_id:id});
   if(e){setError(e.message);return;}const row=Array.isArray(data)?data[0]:data;
