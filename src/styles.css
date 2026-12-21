@@ -692,4 +692,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .staff-counter-card footer .serving-count.no-serving{background:#263449;border:1px solid #526176;color:#c0cad8}
 .staff-counter-card footer .serving-count.no-serving b{color:#aab7c8}
 .staff-counter-card footer .serving-count.has-serving::before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 7px #34d399}
-
+/* Ensure idle counters have no decorative green dot */
+.staff-counter-card footer .serving-count.no-serving::before{content:none;display:none}
