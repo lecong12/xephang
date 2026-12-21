@@ -676,3 +676,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .procedure-item.unavailable{background:var(--surface-soft,#f5f8fc)}
 .procedure-item.unavailable small{color:var(--text-muted,#718096)}
 .procedure-unavailable-copy{margin:12px 0 0;padding:11px 13px;border:1px solid var(--border,#dce5f0);border-radius:8px;background:var(--surface-soft,#f5f8fc);color:var(--text-muted,#718096);font-size:11px}
+/* Highlight the live-serving count on the public TV dashboard */
+.tv-summary div:nth-child(2){background:linear-gradient(135deg,#087f68,#0b9b7c);border:1px solid #35d6ae;box-shadow:0 0 0 2px #35d6ae22,0 8px 22px #00c99a24}
+.tv-summary div:nth-child(2) small{color:#d2fff1;font-weight:800;letter-spacing:.7px}
+.tv-summary div:nth-child(2) b{color:#baffdf;font-size:clamp(30px,3vw,40px);text-shadow:0 0 18px #6dffc477}
