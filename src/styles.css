@@ -680,3 +680,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .tv-summary div:nth-child(2){background:linear-gradient(135deg,#087f68,#0b9b7c);border:1px solid #35d6ae;box-shadow:0 0 0 2px #35d6ae22,0 8px 22px #00c99a24}
 .tv-summary div:nth-child(2) small{color:#d2fff1;font-weight:800;letter-spacing:.7px}
 .tv-summary div:nth-child(2) b{color:#baffdf;font-size:clamp(30px,3vw,40px);text-shadow:0 0 18px #6dffc477}
+/* Emphasize the per-counter currently-serving figure in staff status cards */
+.staff-counter-card footer span:first-child{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:7px;background:#e3f8ef;border:1px solid #a8e6c9;color:#08794f;font-weight:800}
+.staff-counter-card footer span:first-child b{color:#047857;font-size:17px;font-weight:900}
+.staff-counter-card footer span:first-child::before{content:"●";font-size:8px;color:#10b981}
