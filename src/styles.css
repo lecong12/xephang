@@ -684,3 +684,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .staff-counter-card footer span:first-child{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:7px;background:#e3f8ef;border:1px solid #a8e6c9;color:#08794f;font-weight:800}
 .staff-counter-card footer span:first-child b{color:#047857;font-size:17px;font-weight:900}
 .staff-counter-card footer span:first-child::before{content:"●";font-size:8px;color:#10b981}
+/* Distinct visual states for counters with and without active service */
+.staff-counter-card footer .serving-count{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:7px;font-size:10px;font-weight:800}
+.staff-counter-card footer .serving-count b{font-size:18px;font-weight:900}
+.staff-counter-card footer .serving-count.has-serving{background:#064e3b;border:1px solid #10b981;color:#d1fae5;box-shadow:0 0 12px #10b98135}
+.staff-counter-card footer .serving-count.has-serving b{color:#6ee7b7}
+.staff-counter-card footer .serving-count.no-serving{background:#263449;border:1px solid #526176;color:#c0cad8}
+.staff-counter-card footer .serving-count.no-serving b{color:#aab7c8}
+.staff-counter-card footer .serving-count::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.staff-counter-card footer .serving-count.has-serving::before{background:#34d399;box-shadow:0 0 7px #34d399}
