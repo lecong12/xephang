@@ -694,3 +694,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .staff-counter-card footer .serving-count.has-serving::before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 7px #34d399}
 /* Ensure idle counters have no decorative green dot */
 .staff-counter-card footer .serving-count.no-serving::before{content:none;display:none}
+/* Compact green indicator for active service counters */
+.staff-counter-card>div .counter-active-dot{display:inline-block;flex:0 0 9px;width:9px;height:9px;padding:0;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px #34d39922,0 0 10px #34d39999}
