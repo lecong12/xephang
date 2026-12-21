@@ -676,3 +676,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .procedure-item.unavailable{background:var(--surface-soft,#f5f8fc)}
 .procedure-item.unavailable small{color:var(--text-muted,#718096)}
 .procedure-unavailable-copy{margin:12px 0 0;padding:11px 13px;border:1px solid var(--border,#dce5f0);border-radius:8px;background:var(--surface-soft,#f5f8fc);color:var(--text-muted,#718096);font-size:11px}
+/* Highlight the live-serving count on the public TV dashboard */
+.tv-summary div:nth-child(2){background:linear-gradient(135deg,#087f68,#0b9b7c);border:1px solid #35d6ae;box-shadow:0 0 0 2px #35d6ae22,0 8px 22px #00c99a24}
+.tv-summary div:nth-child(2) small{color:#d2fff1;font-weight:800;letter-spacing:.7px}
+.tv-summary div:nth-child(2) b{color:#baffdf;font-size:clamp(30px,3vw,40px);text-shadow:0 0 18px #6dffc477}
+/* Emphasize the per-counter currently-serving figure in staff status cards */
+.staff-counter-card footer span:first-child{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:7px;background:#e3f8ef;border:1px solid #a8e6c9;color:#08794f;font-weight:800}
+.staff-counter-card footer span:first-child b{color:#047857;font-size:17px;font-weight:900}
+.staff-counter-card footer span:first-child::before{content:"●";font-size:8px;color:#10b981}
+/* Distinct visual states for counters with and without active service */
+.staff-counter-card footer .serving-count{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:7px;font-size:10px;font-weight:800}
+.staff-counter-card footer .serving-count b{font-size:18px;font-weight:900}
+.staff-counter-card footer .serving-count.has-serving{background:#064e3b;border:1px solid #10b981;color:#d1fae5;box-shadow:0 0 12px #10b98135}
+.staff-counter-card footer .serving-count.has-serving b{color:#6ee7b7}
+.staff-counter-card footer .serving-count.no-serving{background:#263449;border:1px solid #526176;color:#c0cad8}
+.staff-counter-card footer .serving-count.no-serving b{color:#aab7c8}
+.staff-counter-card footer .serving-count.has-serving::before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 7px #34d399}
+/* Ensure idle counters have no decorative green dot */
+.staff-counter-card footer .serving-count.no-serving::before{content:none;display:none}
+/* Compact green indicator for active service counters */
+.staff-counter-card>div .counter-active-dot{display:inline-block;flex:0 0 7px;width:7px;height:7px;padding:0;border-radius:50%;background:#34d399;box-shadow:0 0 0 2px #34d39922,0 0 7px #34d39988}
+/* Green status dot in admin counter overview */
+.admin-counter-card .admin-counter-active-dot{display:inline-block;flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 2px #34d39922,0 0 7px #34d39988}
